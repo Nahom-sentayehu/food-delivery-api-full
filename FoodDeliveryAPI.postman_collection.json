@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Food Delivery API",
+    "_postman_id": "nahom-001",
+    "description": "Full API collection for testing Food Delivery project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nahom\",\n  \"email\": \"nahom@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/auth/register", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["auth","register"] }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"nahom@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/auth/login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["auth","login"] }
+      }
+    },
+    {
+      "name": "Get All Restaurants",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/restaurants", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["restaurants"] }
+      }
+    },
+    {
+      "name": "Add Restaurant (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Pizza Palace\",\n  \"location\": \"Dire Dawa\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/restaurants", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["restaurants"] }
+      }
+    },
+    {
+      "name": "Add Menu Item (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cheese Pizza\",\n  \"price\": 12.5\n}"
+        },
+        "url": { "raw": "http://localhost:3000/menu/restaurant/1", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["menu","restaurant","1"] }
+      }
+    },
+    {
+      "name": "Place Order (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"restaurant_id\": 1,\n  \"items\": [\n    { \"menu_item_id\": 1, \"quantity\": 2 },\n    { \"menu_item_id\": 2, \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": { "raw": "http://localhost:3000/orders", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Get Orders (Customer/Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "http://localhost:3000/orders", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["orders"] }
+      }
+    },
+    {
+      "name": "Update Order Status (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"preparing\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/orders/1/status", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["orders","1","status"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "token", "value": "" }
+  ]
+}

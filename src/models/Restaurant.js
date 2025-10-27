@@ -1,0 +1,9 @@
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/db');
+
+const Restaurant = sequelize.define('Restaurant', {
+  name: { type: DataTypes.STRING, allowNull: false },
+  location: { type: DataTypes.STRING }
+}, { timestamps: true });
+
+module.exports = Restaurant;
